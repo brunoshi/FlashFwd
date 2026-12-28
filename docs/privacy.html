@@ -20,7 +20,7 @@
     <p class="lead">FlashFwd sends no data to the developer. It only stores, in Chrome, the settings you choose.</p>
 
     <h2>What is stored</h2>
-    <p>Your shortcut keys, speed step, fixed speed value, language and theme. They are saved with Chrome’s extension storage (<code>chrome.storage.sync</code>). If you have sync turned on, Google syncs these settings between your devices under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. The developer has no access to them.</p>
+    <p>Your shortcut keys, speed step, fixed speed value, whether to hide YouTube Shorts, language and theme. They are saved with Chrome’s extension storage (<code>chrome.storage.sync</code>). If you have sync turned on, Google syncs these settings between your devices under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. The developer has no access to them.</p>
 
     <h2>What is processed on your device</h2>
     <p>To work, the extension runs on the pages you visit:</p>
@@ -28,6 +28,7 @@
       <li>It checks whether the key you pressed is one of your shortcuts. Keys are not logged or stored, except the ones you choose as shortcuts in the settings.</li>
       <li>When you use a shortcut, it looks for the video on the page to change its speed or fullscreen state.</li>
       <li>When entering fullscreen, it checks whether the site is YouTube, so it can use the player’s own button.</li>
+      <li>If you choose to hide Shorts, it applies a style to YouTube pages that hides them.</li>
     </ul>
     <p>None of this is stored or leaves your device. The extension does not record your history, page content or the videos you watch.</p>
 

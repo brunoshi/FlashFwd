@@ -1,0 +1,22 @@
+/* Só tem efeito quando youtube.js marca <html>. */
+html[data-flashfwd-hide-shorts] :is(
+  /* Menu lateral, completo e reduzido */
+  ytd-guide-entry-renderer:has(a[title='Shorts']),
+  ytd-mini-guide-entry-renderer:has(a[title='Shorts']),
+  ytd-mini-guide-entry-renderer[aria-label='Shorts'],
+  /* Faixas de Shorts: início, subscrições, pesquisa, canais e página de vídeo */
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+  /* Shorts soltos no meio de outros vídeos */
+  ytd-rich-item-renderer:has(a[href^='/shorts/']),
+  ytd-video-renderer:has(a[href^='/shorts/']),
+  ytd-grid-video-renderer:has(a[href^='/shorts/']),
+  ytd-compact-video-renderer:has(a[href^='/shorts/']),
+  yt-lockup-view-model:has(a[href^='/shorts/']),
+  /* Separador nas páginas de canal */
+  yt-tab-shape[tab-title='Shorts']
+) {
+  display: none !important;
+}

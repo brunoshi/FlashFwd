@@ -27,9 +27,9 @@ body {
 }
 
 h1 { margin: 0; font-size: 17px; }
-h2 { margin: 16px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+h2 { margin: 10px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
-.row { display: flex; align-items: center; gap: 6px; min-height: 40px; }
+.row { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .row > span { flex: 1; }
 
 button, input, select {
@@ -52,6 +52,8 @@ select { width: 124px; padding: 0 6px; cursor: pointer; }
 .key.unset { font-weight: 400; color: var(--muted); }
 .key.capturing { border-color: var(--accent); color: var(--accent); font-weight: 400; }
 .clear { width: 28px; padding: 0; border-color: transparent; background: none; color: var(--muted); }
+
+input[type='checkbox'] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 
 #message { min-height: 20px; margin: 8px 0; font-size: 13px; color: var(--muted); }
 #message.error { color: var(--error); }

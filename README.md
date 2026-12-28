@@ -17,6 +17,8 @@ A Chrome extension to control video speed and fullscreen from your keyboard.
 
 Click the extension icon to change the keys, the step and the fixed speed. You can also choose the language (English or Portuguese) and the theme (automatic, light or dark).
 
+On YouTube, turn on **Hide Shorts** in the same window to remove Shorts from the menu, home page, search, channels and suggestions. It is off by default, and direct links to a Short still open.
+
 Speed ranges from 0.25× to 16×. Shortcuts are ignored while you type in text fields.
 
 ## Install
@@ -51,7 +53,7 @@ The website is in `docs/`, and the store listing material is in `store/`.
 
 ## Português
 
-Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
+Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. No YouTube, podes também esconder os Shorts. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
 
 Para instalar, [descarrega o ZIP](https://github.com/brunoshi/FlashFwd/raw/main/docs/flashfwd.zip), extrai-o, abre `chrome://extensions`, ativa o **Modo de programador** e escolhe a pasta em **Carregar expandida**.
 

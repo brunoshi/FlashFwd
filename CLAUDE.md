@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-FlashFwd is a Manifest V3 browser extension that controls the current video from the keyboard: change speed by a step, jump to a fixed speed, and toggle fullscreen. Keys and values are configurable in the popup. Plain JavaScript, with no dependencies, build step, linter or test suite. The popup and site are in English (default) and European Portuguese; code comments are in Portuguese.
+FlashFwd is a Manifest V3 browser extension that controls the current video from the keyboard: change speed by a step, jump to a fixed speed, and toggle fullscreen. It can also hide Shorts on YouTube (off by default). Keys and values are configurable in the popup. Plain JavaScript, with no dependencies, build step, linter or test suite. The popup and site are in English (default) and European Portuguese; code comments are in Portuguese.
 
 ## Running
 
@@ -16,6 +16,7 @@ Open `chrome://extensions`, enable Developer mode, choose "Load unpacked" and se
 - `popup.js` writes to `chrome.storage.sync`; `content.js` picks changes up through `storage.onChanged`, so open tabs update without a refresh. There is no background worker or messaging.
 - Popup strings live in `messages.js`, because the user picks the language and `chrome.i18n` always follows the browser. `_locales/` only translates the manifest description. Add new strings to both languages.
 - The theme setting forces `color-scheme` on the popup root; `popup.css` colours use `light-dark()`.
+- `youtube.js` only toggles an attribute on `<html>`; `youtube.css` does the hiding. It relies on `settings.js` from the first `content_scripts` entry, which shares its isolated world: listing `settings.js` twice would redeclare the global and throw. When Shorts reappear, YouTube has renamed elements and the selectors in `youtube.css` need updating.
 - `content.js` is injected into every frame at `document_start`.
 
 Non-obvious constraints:

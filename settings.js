@@ -7,6 +7,7 @@ const FlashFwdSettings = {
     fullscreenKey: 'f',
     step: 0.25,
     fixedRate: 2,
+    hideShorts: false,
     language: 'en',
     theme: 'auto', // segue o sistema
   },

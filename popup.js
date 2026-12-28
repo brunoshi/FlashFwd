@@ -10,6 +10,7 @@ const REJECTED_KEYS = new Set([
 const keyButtons = document.querySelectorAll('[data-key]');
 const clearButtons = document.querySelectorAll('[data-clear]');
 const numberInputs = document.querySelectorAll('[data-number]');
+const toggles = document.querySelectorAll('[data-toggle]');
 const selects = document.querySelectorAll('[data-select]');
 const message = document.getElementById('message');
 
@@ -44,6 +45,7 @@ function render() {
   }
   for (const button of clearButtons) button.hidden = !settings[button.dataset.clear];
   for (const input of numberInputs) input.value = settings[input.dataset.number];
+  for (const toggle of toggles) toggle.checked = settings[toggle.dataset.toggle];
   for (const select of selects) select.value = settings[select.dataset.select];
 }
 
@@ -99,13 +101,17 @@ for (const input of numberInputs) {
   });
 }
 
+for (const toggle of toggles) {
+  toggle.addEventListener('change', () => save({ [toggle.dataset.toggle]: toggle.checked }));
+}
+
 for (const select of selects) {
   select.addEventListener('change', () => save({ [select.dataset.select]: select.value }));
 }
 
 document.getElementById('reset').addEventListener('click', () => {
-  // O idioma e o tema não são repostos.
-  const { language, theme, ...keysAndValues } = DEFAULTS;
+  // As outras opções não são repostas.
+  const { hideShorts, language, theme, ...keysAndValues } = DEFAULTS;
   save(keysAndValues);
 });
 
