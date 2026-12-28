@@ -1,6 +1,11 @@
 # <img src="icons/icon.svg" width="32" height="32" alt=""> FlashFwd
 
-A Chrome extension to control video speed and fullscreen from your keyboard.
+A Chrome extension to control video speed and fullscreen from your keyboard, and hide Shorts on YouTube.
+
+- **Video speed:** faster, slower or straight to a fixed speed, with one key
+- **Fullscreen:** enter and leave with one key
+- **Hide YouTube Shorts:** optional, off by default
+- **Your settings:** change the keys, values, language and theme
 
 [Website](https://brunoshi.github.io/FlashFwd/) · [Português](#português)
 
@@ -17,9 +22,19 @@ A Chrome extension to control video speed and fullscreen from your keyboard.
 
 Click the extension icon to change the keys, the step and the fixed speed. You can also choose the language (English or Portuguese) and the theme (automatic, light or dark).
 
-On YouTube, turn on **Hide Shorts** in the same window to remove Shorts from the menu, home page, search, channels and suggestions. It is off by default, and direct links to a Short still open.
-
 Speed ranges from 0.25× to 16×. Shortcuts are ignored while you type in text fields.
+
+## Hide YouTube Shorts
+
+Click the extension icon and turn on **Hide Shorts**. Open YouTube tabs change right away, and Shorts disappear from:
+
+- the side menu
+- the home page and subscriptions
+- search results
+- channel pages, including the Shorts tab
+- suggestions next to a video
+
+Direct links to a Short still open. If YouTube changes its pages, Shorts may show up again until the extension is updated.
 
 ## Install
 
@@ -53,7 +68,9 @@ The website is in `docs/`, and the store listing material is in `store/`.
 
 ## Português
 
-Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. No YouTube, podes também esconder os Shorts. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
+Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
+
+**Esconder os Shorts do YouTube:** clica no ícone da extensão e ativa **Esconder Shorts**. Deixam de aparecer no menu, no início, nas subscrições, na pesquisa, nos canais e nas sugestões. A opção vem desligada, e os links diretos para um Short continuam a abrir.
 
 Para instalar, [descarrega o ZIP](https://github.com/brunoshi/FlashFwd/raw/main/docs/flashfwd.zip), extrai-o, abre `chrome://extensions`, ativa o **Modo de programador** e escolhe a pasta em **Carregar expandida**.
 
