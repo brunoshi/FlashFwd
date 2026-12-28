@@ -10,5 +10,5 @@ zip -X "$out" manifest.json settings.js content.js popup.html popup.css popup.js
   _locales/en/messages.json _locales/pt_PT/messages.json \
   icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png
 # Cópia para o botão de download do site.
-cp "$out" doc/flashfwd.zip
-echo "Criado: $out (e doc/flashfwd.zip)"
+cp "$out" docs/flashfwd.zip
+echo "Criado: $out (e docs/flashfwd.zip)"

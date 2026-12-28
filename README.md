@@ -2,7 +2,7 @@
 
 A Chrome extension to control video speed and fullscreen from your keyboard.
 
-[Português](#português)
+[Website](https://brunoshi.github.io/FlashFwd/) · [Português](#português)
 
 ![A video playing at 2× with the FlashFwd settings window open](store/imagens/captura-2-en.png)
 
@@ -23,7 +23,7 @@ Speed ranges from 0.25× to 16×. Shortcuts are ignored while you type in text f
 
 Requires Chrome 123 or later.
 
-1. [Download the ZIP](https://github.com/brunoshi/FlashFwd/raw/main/doc/flashfwd.zip) and extract it to a folder you'll keep.
+1. [Download the ZIP](https://github.com/brunoshi/FlashFwd/raw/main/docs/flashfwd.zip) and extract it to a folder you'll keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the extracted folder.
 4. Refresh any tabs you already had open.
@@ -35,7 +35,7 @@ Requires Chrome 123 or later.
 
 ## Privacy
 
-FlashFwd makes no network requests and collects no data. It only stores your settings, using Chrome's extension storage. See the [privacy policy](doc/privacy.html).
+FlashFwd makes no network requests and collects no data. It only stores your settings, using Chrome's extension storage. See the [privacy policy](https://brunoshi.github.io/FlashFwd/privacy.html).
 
 ## Development
 
@@ -47,13 +47,13 @@ To build the ZIP for the Chrome Web Store and the website:
 store/package.sh
 ```
 
-The website is in `doc/`, and the store listing material is in `store/`.
+The website is in `docs/`, and the store listing material is in `store/`.
 
 ## Português
 
 Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
 
-Para instalar, [descarrega o ZIP](https://github.com/brunoshi/FlashFwd/raw/main/doc/flashfwd.zip), extrai-o, abre `chrome://extensions`, ativa o **Modo de programador** e escolhe a pasta em **Carregar expandida**.
+Para instalar, [descarrega o ZIP](https://github.com/brunoshi/FlashFwd/raw/main/docs/flashfwd.zip), extrai-o, abre `chrome://extensions`, ativa o **Modo de programador** e escolhe a pasta em **Carregar expandida**.
 
 ## License
 

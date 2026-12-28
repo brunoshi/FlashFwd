@@ -12,7 +12,7 @@ Textos prontos a copiar para o [painel de programador](https://chrome.google.com
 - **Ícone:** `icons/icon128.png`
 - **Capturas de ecrã:** `store/imagens/captura-1.png` nos dois idiomas, mais `captura-2-en.png` ou `captura-2-pt.png` (1280×800)
 - **Mosaico promocional pequeno:** `store/imagens/promo-440x280.png`
-- **Página inicial:** URL público de `doc/index.html`
+- **Página inicial:** https://brunoshi.github.io/FlashFwd/
 
 **Descrição (inglês):**
 
@@ -72,7 +72,7 @@ Textos em inglês, para a equipa de revisão.
 
 **Utilização de dados:** não assinalar nenhuma categoria de recolha, porque nada é registado nem transmitido. Ler e confirmar as três certificações.
 
-**Política de privacidade:** URL público de `doc/privacy.html`.
+**Política de privacidade:** https://brunoshi.github.io/FlashFwd/privacy.html.
 
 ## Instruções de teste (Test instructions)
 
@@ -84,10 +84,10 @@ Textos em inglês, para a equipa de revisão.
 - [ ] Ativar a verificação em dois passos na conta Google.
 - [ ] Verificar o email de contacto no painel (fica visível para os utilizadores).
 - [ ] Indicar o estatuto de comerciante ou não comerciante, se for pedido.
-- [ ] Publicar a pasta `doc/` num endereço público e preencher os dois URL.
+- [ ] Preencher os dois URL do site (página inicial e política de privacidade).
 - [ ] Testar no YouTube e em pelo menos mais um site.
 - [ ] Decidir se o ícone deve afastar-se mais do YouTube (vermelho com símbolo branco de reprodução).
 - [ ] Correr `store/package.sh` e enviar o ZIP criado em `dist/`.
-- [ ] Depois de publicada, trocar em `doc/index.html` e `doc/pt/index.html` o download e as instruções de instalação pela ligação à loja.
+- [ ] Depois de publicada, trocar em `docs/index.html` e `docs/pt/index.html` o download e as instruções de instalação pela ligação à loja.
 
 Em cada atualização, aumentar `version` em `manifest.json`.

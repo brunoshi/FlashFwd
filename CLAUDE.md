@@ -31,7 +31,7 @@ Non-obvious constraints:
 
 ## Chrome Web Store
 
-- `store/package.sh` builds `dist/flashfwd-<version>.zip` from an explicit file list and copies it to `doc/flashfwd.zip`, the site's download; add new runtime files there. Bump `version` in `manifest.json` for each upload.
-- `store/ficha.md` holds the listing text, permission justifications and submission checklist. `doc/` is a self-contained static site: landing page and privacy policy, in English at the root and Portuguese in `doc/pt/`. Keep both versions in step.
+- `store/package.sh` builds `dist/flashfwd-<version>.zip` from an explicit file list and copies it to `docs/flashfwd.zip`, the site's download; add new runtime files there. Bump `version` in `manifest.json` for each upload.
+- `store/ficha.md` holds the listing text, permission justifications and submission checklist. `docs/` is a self-contained static site, published by GitHub Pages from `main` at https://brunoshi.github.io/FlashFwd/: landing page and privacy policy, in English at the root and Portuguese in `docs/pt/`. Keep both versions in step.
 - The privacy policy, the listing and the code must agree: the extension makes no network requests and stores only its settings. Update all of them if permissions or data handling change.
 - `icons/icon128.png` has 16px transparent padding around 96px artwork, as the store requires; the smaller sizes fill the canvas.
