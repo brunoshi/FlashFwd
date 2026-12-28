@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlashFwd: control video speed from your keyboard</title>
+  <meta name="description" content="A browser extension that changes video speed and toggles fullscreen with keys you choose.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="pt" href="pt/index.html">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="">FlashFwd</a>
+    <a href="#install">Install</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="pt/index.html" hreflang="pt" lang="pt">Português</a>
+  </header>
+
+  <main>
+    <h1>Video speed, one key away.</h1>
+    <p class="lead">FlashFwd is a browser extension. Speed videos up, slow them down and go fullscreen without leaving the keyboard.</p>
+    <p><a class="button" href="flashfwd.zip" download>Download the extension</a></p>
+
+    <div id="player">
+      <canvas id="scene" width="1280" height="640" role="img" aria-label="Animation of a landscape passing by"></canvas>
+      <div id="speed" role="status">1.00×</div>
+      <button id="play" type="button" data-play="Play" data-pause="Pause">Pause</button>
+    </div>
+    <div class="keys">
+      <button type="button" data-action="+"><kbd>+</kbd>Faster</button>
+      <button type="button" data-action="-"><kbd>-</kbd>Slower</button>
+      <button type="button" data-action="s"><kbd>S</kbd>Jump to 2×</button>
+      <button type="button" data-action="f"><kbd>F</kbd>Fullscreen</button>
+    </div>
+    <p style="margin-top:20px">Try it here with your keyboard, or click the keys. This is a simulation, so you don’t need the extension installed.</p>
+
+    <section class="split">
+      <div>
+        <h2>Your keys, your values</h2>
+        <p>Click the extension icon to change everything, including the language (English or Portuguese) and the light or dark theme. Changes are saved and apply to open tabs right away.</p>
+        <p>The fixed speed key is off at first. Pick one, like the S on this page, and set the speed it should jump to. Press it again and the video goes back to 1×.</p>
+      </div>
+      <picture>
+        <source srcset="img/popup-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/popup-en-light.png" width="290" alt="FlashFwd settings window with the shortcut keys, speed values, language and theme">
+      </picture>
+    </section>
+
+    <section>
+      <h2>How it behaves</h2>
+      <dl>
+        <div><dt>Speed</dt><dd>From 0.25× to 16×, in steps of 0.25 that you can change.</dd></div>
+        <div><dt>While you type</dt><dd>The keys don’t interfere with text fields, and Ctrl or Cmd with + and - still zooms the browser.</dd></div>
+        <div><dt>Several videos</dt><dd>It acts on the one that is playing. If there is more than one, it picks the largest.</dd></div>
+        <div><dt>Embedded videos</dt><dd>If the video comes from another site, click the player first.</dd></div>
+        <div><dt>Fullscreen</dt><dd>On some sites, the site’s own subtitles may not appear.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>It collects no data</h2>
+      <p>FlashFwd has no accounts, ads or analytics, and sends nothing to the developer’s servers. It only stores your settings. Read the <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>Works in Chrome 123 or later. Chrome doesn’t install ZIP files directly, so it takes a few steps:</p>
+      <ol>
+        <li><a href="flashfwd.zip" download>Download the ZIP</a> and extract it to a folder you’ll keep. If you delete the folder, the extension stops working.</li>
+        <li>Open <code>chrome://extensions</code>.</li>
+        <li>Turn on <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and choose the extracted folder.</li>
+        <li>Refresh any tabs you already had open.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>FlashFwd is an independent project, not affiliated with Google or YouTube.</footer>
+
+  <script src="scene.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

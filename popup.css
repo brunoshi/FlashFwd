@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  /* light-dark() segue color-scheme, que o tema escolhido pode forçar. */
+  --bg: light-dark(#fff, #1f2023);
+  --text: light-dark(#1c1d20, #ececee);
+  --muted: light-dark(#5f636b, #a3a7b0);
+  --control: light-dark(#f1f2f4, #2d2f34);
+  --border: light-dark(#c9ccd2, #4a4d55);
+  --accent: light-dark(#1a5fd0, #8ab4ff);
+  --error: light-dark(#b3261e, #ff9d94);
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Evita mostrar o idioma ou o tema errados antes de ler as definições. */
+.loading { visibility: hidden; }
+
+body {
+  width: 290px;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+h1 { margin: 0; font-size: 17px; }
+h2 { margin: 16px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+.row { display: flex; align-items: center; gap: 6px; min-height: 40px; }
+.row > span { flex: 1; }
+
+button, input, select {
+  height: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--control);
+  color: inherit;
+  font: inherit;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+select { width: 124px; padding: 0 6px; cursor: pointer; }
+.key, input { width: 88px; padding: 0 8px; text-align: center; }
+.key { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key.unset { font-weight: 400; color: var(--muted); }
+.key.capturing { border-color: var(--accent); color: var(--accent); font-weight: 400; }
+.clear { width: 28px; padding: 0; border-color: transparent; background: none; color: var(--muted); }
+
+#message { min-height: 20px; margin: 8px 0; font-size: 13px; color: var(--muted); }
+#message.error { color: var(--error); }
+#reset { width: 100%; }
+
+[hidden] { display: none; }

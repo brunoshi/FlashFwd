@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlashFwd: controla a velocidade dos vídeos com o teclado</title>
+  <meta name="description" content="Extensão para o browser que muda a velocidade dos vídeos e o ecrã inteiro com teclas à tua escolha.">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="pt" href="index.html">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="../img/icon.svg" alt="">FlashFwd</a>
+    <a href="#instalar">Instalar</a>
+    <a href="privacidade.html">Privacidade</a>
+    <a href="../index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main>
+    <h1>A velocidade do vídeo numa só tecla.</h1>
+    <p class="lead">A FlashFwd é uma extensão para o browser. Acelera, abranda e põe os vídeos em ecrã inteiro sem saíres do teclado.</p>
+    <p><a class="button" href="../flashfwd.zip" download>Descarregar a extensão</a></p>
+
+    <div id="player">
+      <canvas id="scene" width="1280" height="640" role="img" aria-label="Animação de uma paisagem vista em andamento"></canvas>
+      <div id="speed" role="status">1.00×</div>
+      <button id="play" type="button" data-play="Reproduzir" data-pause="Pausa">Pausa</button>
+    </div>
+    <div class="keys">
+      <button type="button" data-action="+"><kbd>+</kbd>Mais rápido</button>
+      <button type="button" data-action="-"><kbd>-</kbd>Mais lento</button>
+      <button type="button" data-action="s"><kbd>S</kbd>Saltar para 2×</button>
+      <button type="button" data-action="f"><kbd>F</kbd>Ecrã inteiro</button>
+    </div>
+    <p style="margin-top:20px">Experimenta aqui com o teu teclado, ou clica nas teclas. Isto é uma simulação: não precisas da extensão instalada.</p>
+
+    <section class="split">
+      <div>
+        <h2>As teclas e os valores são teus</h2>
+        <p>Clica no ícone da extensão para mudar tudo, incluindo o idioma (inglês ou português) e o tema claro ou escuro. As alterações ficam guardadas e aplicam-se logo aos separadores abertos.</p>
+        <p>A tecla de velocidade fixa vem desligada. Escolhe uma, como o S desta página, e define para que velocidade deve saltar. Se carregares outra vez, o vídeo volta a 1×.</p>
+      </div>
+      <picture>
+        <source srcset="../img/popup-pt-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="../img/popup-pt-light.png" width="290" alt="Janela de definições da FlashFwd, com as teclas de atalho, os valores de velocidade, o idioma e o tema">
+      </picture>
+    </section>
+
+    <section>
+      <h2>Como se comporta</h2>
+      <dl>
+        <div><dt>Velocidade</dt><dd>De 0.25× a 16×, em passos de 0.25 que podes alterar.</dd></div>
+        <div><dt>Quando escreves</dt><dd>As teclas não interferem em campos de texto, e Ctrl ou Cmd com + e - continua a ser o zoom do browser.</dd></div>
+        <div><dt>Vários vídeos</dt><dd>Atua no que está a dar. Se houver mais do que um, escolhe o maior.</dd></div>
+        <div><dt>Vídeos incorporados</dt><dd>Se o vídeo vier de outro site, clica primeiro no player.</dd></div>
+        <div><dt>Ecrã inteiro</dt><dd>Em alguns sites, as legendas do próprio site podem não aparecer.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Não recolhe dados</h2>
+      <p>A FlashFwd não tem contas, anúncios nem estatísticas, e não envia nada para servidores do programador. Guarda apenas as tuas definições. Lê a <a href="privacidade.html">política de privacidade</a>.</p>
+    </section>
+
+    <section id="instalar">
+      <h2>Instalar</h2>
+      <p>Funciona no Chrome 123 ou mais recente. O Chrome não instala ficheiros ZIP diretamente, por isso são precisos alguns passos:</p>
+      <ol>
+        <li><a href="../flashfwd.zip" download>Descarrega o ZIP</a> e extrai-o para uma pasta que vás manter. Se apagares a pasta, a extensão deixa de funcionar.</li>
+        <li>Abre <code>chrome://extensions</code>.</li>
+        <li>Ativa o <strong>Modo de programador</strong>.</li>
+        <li>Clica em <strong>Carregar expandida</strong> e escolhe a pasta extraída.</li>
+        <li>Atualiza os separadores que já tinhas abertos.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>A FlashFwd é um projeto independente, sem ligação à Google nem ao YouTube.</footer>
+
+  <script src="../scene.js"></script>
+  <script src="../demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# <img src="icons/icon.svg" width="32" height="32" alt=""> FlashFwd
+
+A Chrome extension to control video speed and fullscreen from your keyboard.
+
+[Português](#português)
+
+![A video playing at 2× with the FlashFwd settings window open](store/imagens/captura-2-en.png)
+
+## Shortcuts
+
+| Key | Action |
+|---|---|
+| `+` | Increase speed by 0.25 |
+| `-` | Decrease speed by 0.25 |
+| `F` | Enter or leave fullscreen |
+| Not set | Jump to a fixed speed (2×), press again to go back to 1× |
+
+Click the extension icon to change the keys, the step and the fixed speed. You can also choose the language (English or Portuguese) and the theme (automatic, light or dark).
+
+Speed ranges from 0.25× to 16×. Shortcuts are ignored while you type in text fields.
+
+## Install
+
+Requires Chrome 123 or later.
+
+1. [Download the ZIP](https://github.com/brunoshi/FlashFwd/raw/main/doc/flashfwd.zip) and extract it to a folder you'll keep.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the extracted folder.
+4. Refresh any tabs you already had open.
+
+## Known limitations
+
+- If a video is embedded from another site, click the player before using the shortcuts.
+- In fullscreen, some sites' own subtitles may not appear. YouTube uses its own player button, to keep subtitles and controls.
+
+## Privacy
+
+FlashFwd makes no network requests and collects no data. It only stores your settings, using Chrome's extension storage. See the [privacy policy](doc/privacy.html).
+
+## Development
+
+Plain JavaScript with no dependencies or build step. Load this folder with **Load unpacked**, and reload the extension after each change.
+
+To build the ZIP for the Chrome Web Store and the website:
+
+```sh
+store/package.sh
+```
+
+The website is in `doc/`, and the store listing material is in `store/`.
+
+## Português
+
+Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
+
+Para instalar, [descarrega o ZIP](https://github.com/brunoshi/FlashFwd/raw/main/doc/flashfwd.zip), extrai-o, abre `chrome://extensions`, ativa o **Modo de programador** e escolhe a pasta em **Carregar expandida**.
+
+## License
+
+[MIT](LICENSE) © 2026 brunoshi
+
+FlashFwd is an independent project, not affiliated with Google or YouTube.
