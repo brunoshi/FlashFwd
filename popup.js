@@ -1,6 +1,6 @@
 const { DEFAULTS, normalizeKey, round } = FlashFwdSettings;
 
-const KEY_SETTINGS = ['increaseKey', 'decreaseKey', 'fixedKey', 'fullscreenKey'];
+const KEY_SETTINGS = ['increaseKey', 'decreaseKey', 'fixedKey', 'fullscreenKey', 'timeKey'];
 const ARROWS = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' };
 const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta']);
 const REJECTED_KEYS = new Set([
@@ -15,6 +15,7 @@ const selects = document.querySelectorAll('[data-select]');
 const message = document.getElementById('message');
 
 let settings = { ...DEFAULTS };
+let messageTimer = 0;
 let capturing = null; // nome da definição à espera de uma tecla
 
 function text() {
@@ -52,6 +53,7 @@ function render() {
 function showMessage(content, isError = false) {
   message.textContent = content;
   message.classList.toggle('error', isError);
+  clearTimeout(messageTimer);
 }
 
 async function save(changes) {
@@ -59,6 +61,7 @@ async function save(changes) {
     await chrome.storage.sync.set(changes);
     settings = { ...settings, ...changes };
     showMessage(text().saved);
+    messageTimer = setTimeout(() => showMessage(''), 1500);
   } catch {
     showMessage(text().saveFailed, true);
   }
@@ -111,7 +114,7 @@ for (const select of selects) {
 
 document.getElementById('reset').addEventListener('click', () => {
   // As outras opções não são repostas.
-  const { hideShorts, language, theme, ...keysAndValues } = DEFAULTS;
+  const { showTimeLeft, hideShorts, language, theme, ...keysAndValues } = DEFAULTS;
   save(keysAndValues);
 });
 
@@ -145,6 +148,8 @@ window.addEventListener('keydown', (event) => {
   capturing = null;
   save({ [name]: key });
 }, true);
+
+document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
 
 chrome.storage.sync.get(DEFAULTS).then((stored) => {
   settings = stored;

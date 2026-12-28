@@ -10,7 +10,7 @@ Textos prontos a copiar para o [painel de programador](https://chrome.google.com
 - **Categoria sugerida:** Ferramentas
 - **Conteúdo para adultos:** não
 - **Ícone:** `icons/icon128.png`
-- **Capturas de ecrã:** `store/imagens/captura-1.png` nos dois idiomas, mais `captura-2-en.png` ou `captura-2-pt.png` (1280×800)
+- **Capturas de ecrã:** `captura-1-en.png` e `captura-2-en.png` para inglês, `captura-1-pt.png` e `captura-2-pt.png` para português, em `store/imagens/` (1280×800)
 - **Mosaico promocional pequeno:** `store/imagens/promo-440x280.png`
 - **Página inicial:** https://brunoshi.github.io/FlashFwd/
 
@@ -24,6 +24,8 @@ Textos prontos a copiar para o [painel de programador](https://chrome.google.com
 > • - decreases the speed by 0.25
 > • F enters and leaves fullscreen
 > • A key of your choice jumps to a fixed speed, such as 2×, and goes back to 1× when you press it again
+>
+> When you change the speed, you also see how long is left at that speed. Press I to see it at any time, or turn it off.
 >
 > On YouTube, you can also turn on an option to hide Shorts, so only regular videos are left. It is off by default.
 >
@@ -46,6 +48,8 @@ Textos prontos a copiar para o [painel de programador](https://chrome.google.com
 > • F entra e sai do ecrã inteiro
 > • Uma tecla à tua escolha salta para uma velocidade fixa, como 2×, e volta a 1× quando a premes outra vez
 >
+> Ao mudares a velocidade, vês também quanto falta a essa velocidade. Carrega em I para a ver a qualquer momento, ou desliga-a.
+>
 > No YouTube, podes também ativar uma opção para esconder os Shorts e ficar só com os vídeos normais. Vem desligada.
 >
 > Clica no ícone da extensão para mudar as teclas, o passo e a velocidade fixa. A velocidade vai de 0.25× a 16×. A janela de definições está disponível em inglês e português, com tema claro e escuro.
@@ -66,7 +70,7 @@ Textos em inglês, para a equipa de revisão.
 
 **Justificação de `storage`:**
 
-> Stores the user's preferences: shortcut keys, speed step, fixed speed, whether to hide YouTube Shorts, language and theme. No other data is stored.
+> Stores the user's preferences: shortcut keys, speed step, fixed speed, whether to show the time left, whether to hide YouTube Shorts, language and theme. No other data is stored.
 
 **Justificação do acesso a sites (`http://*/*` e `https://*/*`):**
 

@@ -5,8 +5,10 @@ const FlashFwdSettings = {
     decreaseKey: '-',
     fixedKey: '', // vazio = função desligada
     fullscreenKey: 'f',
+    timeKey: 'i',
     step: 0.25,
     fixedRate: 2,
+    showTimeLeft: true,
     hideShorts: false,
     language: 'en',
     theme: 'auto', // segue o sistema

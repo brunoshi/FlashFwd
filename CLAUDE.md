@@ -27,6 +27,8 @@ Non-obvious constraints:
 - Only trusted events are handled, so pages cannot drive the extension with synthetic key presses. Tests must therefore send real input (e.g. CDP `Input.dispatchKeyEvent`).
 - Pressing the fixed-speed key when already at that speed returns to 1×.
 - Fullscreen is requested on the `<video>` itself, except on YouTube, where the player's own button is clicked to keep captions and controls.
+- The indicator also shows the time left at the new speed. `timeLeft()` returns an empty string for live streams and YouTube ads. Its two strings live in `content.js`, so that `messages.js` isn't loaded on every page.
+- Chrome caps popups at 600px high, and this one is close to it: check the height when adding rows.
 - The speed indicator is a manual popover so that it renders in the top layer, above fullscreen videos.
 - Each frame acts independently: a video in an iframe only responds when that iframe has focus.
 

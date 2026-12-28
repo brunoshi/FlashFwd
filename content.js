@@ -4,6 +4,12 @@
     'button', 'checkbox', 'color', 'file', 'image', 'radio', 'range', 'reset', 'submit',
   ]);
 
+  const MAX_DURATION = 7 * 24 * 3600; // alguns diretos indicam durações enormes
+  const TIME_LEFT = {
+    en: (time) => `${time} left`,
+    pt: (time) => `${time.startsWith('1 ') ? 'falta' : 'faltam'} ${time}`,
+  };
+
   let settings = { ...DEFAULTS };
   let indicator = null;
   let hideTimer = 0;
@@ -50,7 +56,27 @@
       .sort((a, b) => b.playing - a.playing || b.area - a.area)[0]?.video;
   }
 
-  function showIndicator(video, rate) {
+  function formatTime(seconds) {
+    if (seconds < 60) return `${seconds} s`;
+    const minutes = Math.round(seconds / 60);
+    if (minutes < 60) return `${minutes} min`;
+    return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')} min`;
+  }
+
+  // Tempo que falta à velocidade dada, ou '' quando não faz sentido mostrá-lo.
+  function timeLeft(video, rate) {
+    const { duration, currentTime } = video;
+    if (!(duration < MAX_DURATION)) return '';
+    // YouTube: durante anúncios o tempo é o do anúncio, e os diretos não têm fim.
+    const player = video.closest('.html5-video-player');
+    if (player?.matches('.ad-showing') || player?.querySelector('.ytp-live')) return '';
+
+    const seconds = Math.round((duration - currentTime) / rate);
+    if (seconds < 1) return '';
+    return (TIME_LEFT[settings.language] ?? TIME_LEFT.en)(formatTime(seconds));
+  }
+
+  function showIndicator(video, rate, withTime = settings.showTimeLeft) {
     clearTimeout(hideTimer);
     indicator?.remove();
 
@@ -67,16 +93,32 @@
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.75);
       color: #fff;
-      font: 600 20px system-ui, sans-serif;
+      font: 600 20px/1.3 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       pointer-events: none;
     `;
+
+    const time = withTime && timeLeft(video, rate);
+    if (time) {
+      const line = document.createElement('div');
+      line.textContent = time;
+      line.style.cssText = `
+        all: unset;
+        display: block;
+        min-width: 7em;
+        font-size: 14px;
+        font-weight: 400;
+      `;
+      indicator.append(line);
+    }
     document.documentElement.append(indicator);
 
     // Um popover fica na top layer, visível também em ecrã inteiro.
     indicator.popover = 'manual';
     indicator.showPopover();
 
-    hideTimer = setTimeout(() => indicator.remove(), 900);
+    hideTimer = setTimeout(() => indicator.remove(), time ? 1500 : 900);
   }
 
   function setRate(video, value) {
@@ -119,6 +161,9 @@
         once: true,
         run: (video) => setRate(video, video.playbackRate === fixedRate ? 1 : fixedRate),
       };
+    }
+    if (key === settings.timeKey) {
+      return { once: true, run: (video) => showIndicator(video, video.playbackRate, true) };
     }
     if (key === settings.fullscreenKey) return { once: true, run: toggleFullscreen };
     return null;

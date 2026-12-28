@@ -3,6 +3,7 @@
 A Chrome extension to control video speed and fullscreen from your keyboard, and hide Shorts on YouTube.
 
 - **Video speed:** faster, slower or straight to a fixed speed, with one key
+- **Time left:** see how long the video will take at the speed you choose
 - **Fullscreen:** enter and leave with one key
 - **Hide YouTube Shorts:** optional, off by default
 - **Your settings:** change the keys, values, language and theme
@@ -18,9 +19,12 @@ A Chrome extension to control video speed and fullscreen from your keyboard, and
 | `+` | Increase speed by 0.25 |
 | `-` | Decrease speed by 0.25 |
 | `F` | Enter or leave fullscreen |
+| `I` | Show the time left, without changing the speed |
 | Not set | Jump to a fixed speed (2×), press again to go back to 1× |
 
 Click the extension icon to change the keys, the step and the fixed speed. You can also choose the language (English or Portuguese) and the theme (automatic, light or dark).
+
+When you change the speed, the indicator also shows the time left at that speed, such as “12 min left”. You can turn this off in the extension window and still press `I` to see it. It doesn't appear on live streams or during YouTube ads.
 
 Speed ranges from 0.25× to 16×. Shortcuts are ignored while you type in text fields.
 
@@ -47,6 +51,7 @@ Requires Chrome 123 or later.
 
 ## Known limitations
 
+- On YouTube, `I` replaces the site's own miniplayer shortcut. Change or clear the key in the extension window to get it back.
 - If a video is embedded from another site, click the player before using the shortcuts.
 - In fullscreen, some sites' own subtitles may not appear. YouTube uses its own player button, to keep subtitles and controls.
 
@@ -69,6 +74,8 @@ The website is in `docs/`, and the store listing material is in `store/`.
 ## Português
 
 Extensão para o Chrome que controla a velocidade e o ecrã inteiro dos vídeos com o teclado: `+` acelera, `-` abranda e `F` entra e sai do ecrã inteiro. Podes mudar as teclas, os valores, o idioma e o tema ao clicar no ícone da extensão.
+
+**Tempo restante:** ao mudares a velocidade, vês quanto falta para o vídeo acabar a essa velocidade. Podes desligar esta informação, e a tecla `I` mostra-a sem mudar nada.
 
 **Esconder os Shorts do YouTube:** clica no ícone da extensão e ativa **Esconder Shorts**. Deixam de aparecer no menu, no início, nas subscrições, na pesquisa, nos canais e nas sugestões. A opção vem desligada, e os links diretos para um Short continuam a abrir.
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FlashFwd",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "123",
@@ -13,7 +13,7 @@
   },
   "permissions": ["storage"],
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
   },
   "action": {
     "default_title": "FlashFwd",
